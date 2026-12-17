@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 348" role="img" aria-labelledby="title desc">
+<title id="title">중복 제거와 교차 배치</title>
+<desc id="desc">기능 A와 B가 4개씩 남도록 중복 한 건을 제거한다.</desc>
+<style>
+text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;font-size:18px;fill:#102f47}
+.h{font-weight:700;font-size:21px}.s{font-size:16px;fill:#476477}.b{font-size:18px;font-weight:700}.t{font-weight:700;fill:#006f60}.inv{font-weight:700;fill:#fff}.dim{fill:#98512b;font-weight:700}
+</style>
+<rect width="960" height="348" fill="#fff" rx="13"/>
+<g transform="translate(24,0)">
+<text x="0" y="39" class="h">01　입력 9건</text>
+<rect y="60" width="446" height="174" fill="#edf4f6" rx="13"/>
+<rect x="21" y="93" width="45" height="44" rx="6" fill="#186487"/>
+<text x="43" y="122" text-anchor="middle" class="inv">A</text>
+<rect x="72" y="93" width="45" height="44" rx="6" fill="#186487"/>
+<text x="94" y="122" text-anchor="middle" class="inv">A</text>
+<rect x="123" y="93" width="45" height="44" rx="6" fill="#186487"/>
+<text x="145" y="122" text-anchor="middle" class="inv">A</text>
+<rect x="174" y="93" width="45" height="44" rx="6" fill="#186487"/>
+<text x="196" y="122" text-anchor="middle" class="inv">A</text>
+<rect x="225" y="93" width="45" height="44" rx="6" fill="#087969"/>
+<text x="247" y="122" text-anchor="middle" class="inv">B</text>
+<rect x="276" y="93" width="45" height="44" rx="6" fill="#087969"/>
+<text x="298" y="122" text-anchor="middle" class="inv">B</text>
+<rect x="327" y="93" width="45" height="44" rx="6" fill="#087969"/>
+<text x="349" y="122" text-anchor="middle" class="inv">B</text>
+<rect x="378" y="93" width="45" height="44" rx="6" fill="#087969"/>
+<text x="400" y="122" text-anchor="middle" class="inv">B</text><rect x="21" y="160" width="45" height="44" rx="6" fill="#fff" stroke="#ac376a" stroke-dasharray="4 3" stroke-width="2"/><text x="43" y="189" text-anchor="middle" class="b">A</text><text x="82" y="189" class="s">첫 번째 레코드와 내용이 같음</text>
+<text x="0" y="269" class="b">기능 A와 B 각 4건에 중복 1건 추가</text>
+</g>
+<g transform="translate(490,0)">
+<text x="0" y="39" class="h">02　출력 8건</text>
+<rect y="60" width="446" height="174" fill="#edf4f6" rx="13"/>
+<rect x="21" y="93" width="45" height="44" rx="6" fill="#087969"/>
+<text x="43" y="122" text-anchor="middle" class="inv">B</text>
+<rect x="72" y="93" width="45" height="44" rx="6" fill="#186487"/>
+<text x="94" y="122" text-anchor="middle" class="inv">A</text>
+<rect x="123" y="93" width="45" height="44" rx="6" fill="#087969"/>
+<text x="145" y="122" text-anchor="middle" class="inv">B</text>
+<rect x="174" y="93" width="45" height="44" rx="6" fill="#186487"/>
+<text x="196" y="122" text-anchor="middle" class="inv">A</text>
+<rect x="225" y="93" width="45" height="44" rx="6" fill="#087969"/>
+<text x="247" y="122" text-anchor="middle" class="inv">B</text>
+<rect x="276" y="93" width="45" height="44" rx="6" fill="#186487"/>
+<text x="298" y="122" text-anchor="middle" class="inv">A</text>
+<rect x="327" y="93" width="45" height="44" rx="6" fill="#087969"/>
+<text x="349" y="122" text-anchor="middle" class="inv">B</text>
+<rect x="378" y="93" width="45" height="44" rx="6" fill="#186487"/>
+<text x="400" y="122" text-anchor="middle" class="inv">A</text><path d="M21 145V154H117V145 M123 145V154H219V145 M225 145V154H321V145 M327 145V154H423V145" fill="none" stroke="#85a4b1" stroke-width="2"/><text x="222" y="189" class="t" text-anchor="middle">A와 B를 한 건씩 번갈아 배치</text>
+<text x="0" y="269" class="b">중복 1건 제거 · 각 기능의 4건은 보존</text>
+</g>
+<path d="M24 292H936" stroke="#dce5e8"/>
+<text x="24" y="324" class="s">단위 테스트의 배치 원리 · A와 B는 서로 다른 기능을 표시하며 시작 순서는 시드에 따라 달라짐</text>
+</svg>

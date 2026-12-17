@@ -31,6 +31,19 @@ from task_registry import (
     normalize_task_type,
 )
 from mixing import _mix_records
+from dataset_io import _check_user_input
+
+
+class SplitIntegrityTest(unittest.TestCase):
+    def test_same_input_cannot_cross_splits_even_when_answer_changes(self):
+        owners = {}
+        example = {"messages": [{"role": "user", "content": "같은 질문"},
+                                {"role": "assistant", "content": "첫 답변"}]}
+        _check_user_input(example, "train", owners)
+        example["messages"][1]["content"] = "다른 답변"
+        _check_user_input(example, "train", owners)
+        with self.assertRaisesRegex(ValueError, "train 및 test"):
+            _check_user_input(example, "test", owners)
 
 
 class Build4BDatasetTest(unittest.TestCase):

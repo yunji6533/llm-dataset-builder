@@ -4,7 +4,7 @@ import random
 from collections import defaultdict
 from typing import Any
 
-from build_4b_dataset import compact_json
+from dataset_spec import compact_json
 
 
 def _mix_records(

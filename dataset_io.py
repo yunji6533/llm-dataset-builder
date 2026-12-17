@@ -109,6 +109,7 @@ def write_dataset(output_dir: Path, seed: int = 42) -> dict[str, Any]:
             GENERATOR_SYSTEM_PROMPT.encode("utf-8")
         ).hexdigest(),
         "training_prompts": prompt_metadata([row for rows in splits.values() for row in rows]),
+        "shared_request_templates": shared_request_templates(splits),
         "splits": {},
         "limitations": [
             "입력 요청 하나당 Scenario Spec 하나를 생성하고 Python compiler가 최종 messages JSONL을 조립한다.",
@@ -240,3 +241,14 @@ def validate_dataset(output_dir: Path) -> int:
             raise ValueError(f"{split} 레코드 수가 manifest와 다릅니다.")
         total += count
     return total
+
+
+def shared_request_templates(splits: dict[str, list[dict[str, Any]]]) -> int:
+    """모든 분할에 공통으로 쓰인 요청 문구만 센다. 전체 입력 중복과 별도 지표다."""
+    if len(splits) < 2:
+        return 0
+    phrases = [
+        {json.loads(generated_target(row)["messages"][1]["content"])["request"] for row in rows}
+        for rows in splits.values()
+    ]
+    return len(set.intersection(*phrases))

@@ -31,7 +31,7 @@ from task_registry import (
     normalize_task_type,
 )
 from mixing import _mix_records
-from dataset_io import _check_user_input
+from dataset_io import _check_user_input, shared_request_templates
 
 
 class SplitIntegrityTest(unittest.TestCase):
@@ -188,6 +188,7 @@ class Build4BDatasetTest(unittest.TestCase):
             if capability_tier(task_type, capability) == "conditional":
                 self.assertIn(capability, conditional_capabilities(task_type, mode))
         self.assertEqual({name: len(rows) for name, rows in splits.items()}, {"train": 7728, "validation": 1288, "test": 1288})
+        self.assertEqual(shared_request_templates(splits), 12)
         sample = splits["train"][0]
         self.assertEqual(sample["messages"][0]["content"], GENERATOR_SYSTEM_PROMPT)
         validate_generator_training_example(sample)
